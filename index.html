@@ -101,6 +101,13 @@
     .verify { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); text-decoration: none; white-space: nowrap; }
     .verify:hover { text-decoration: underline; }
 
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    .wrap { flex: 1; display: flex; flex-direction: column; width: 100%; }
+    .hero { flex: 1; }
+    .creds { font-size: 13px; color: var(--muted); letter-spacing: .02em; margin: 34px 0 6px; }
+    .more { font-size: 14px; color: var(--muted); margin: 0; }
+    .more a { color: var(--accent); text-decoration: none; }
+    .more a:hover { text-decoration: underline; }
     footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14px;
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     footer a { text-decoration: none; }
@@ -121,10 +128,6 @@
     <header class="bar">
       <a class="brand" href="#">anand<b>.</b>mathew</a>
       <nav>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Certifications</a>
         <button class="toggle" id="toggle" aria-label="Switch theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
       </nav>
     </header>
@@ -140,101 +143,11 @@
           <a class="btn" href="https://www.credly.com/users/anand_mathew" target="_blank" rel="noopener">Credly ↗</a>
           <a class="btn" href="mailto:anandmathew7306@gmail.com">Email</a>
         </div>
+        <p class="creds mono">CKA · RHCSA in OpenShift · AWS Solutions Architect · Terraform Associate</p>
+        <p class="more">Full experience and certifications on <a href="https://www.linkedin.com/in/anandmathew98" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://www.credly.com/users/anand_mathew" target="_blank" rel="noopener">Credly</a>.</p>
       </div>
       <img class="photo" src="https://avatars.githubusercontent.com/u/263556295?v=4" alt="Anand Mathew" width="220" height="220" />
     </div>
-
-    <section id="about">
-      <div class="head"><span class="num">01</span><h2>About</h2></div>
-      <p>I work across bare-metal and hosted (HyperShift) OpenShift clusters, AWS EKS and ROSA, and the GitOps tooling that keeps them consistent: Argo CD, Red Hat ACM policies, Helm and Terraform.</p>
-      <p>Day to day I focus on the parts that keep platforms reliable at scale: platform networking, observability and alerting, backup and recovery, and turning one-off investigations into repeatable automation. I came up through Linux systems administration and DevOps, so I care about simple, well-documented setups that the next engineer can run without me.</p>
-      <div class="focus" style="margin-top:28px">
-        <div class="card"><h3>Platforms</h3><p>Bare-metal OpenShift, HyperShift hosted clusters, OpenShift Virtualization, EKS and ROSA.</p></div>
-        <div class="card"><h3>Automation &amp; GitOps</h3><p>Argo CD, ACM policies, Helm and Terraform, so every cluster comes from Git.</p></div>
-        <div class="card"><h3>Reliability</h3><p>NMState, MetalLB/BGP and EgressIP networking, alerting, logging and OADP backups.</p></div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="head"><span class="num">02</span><h2>Experience</h2></div>
-
-      <div class="job">
-        <div class="when">Apr 2026 — Present</div>
-        <div>
-          <h3>OpenShift &amp; Kubernetes Platform Engineer</h3>
-          <div class="where">Platform engineering consultancy · Remote</div>
-          <ul>
-            <li>Own network operations for a tier-1 telecom operator's production OpenShift platform (11 clusters, 2 sites), reconciling NMState VLAN/VRF config in Git against live clusters to clear ACM policy violations, and root-causing EgressIP, BGP and IPv6 incidents into team troubleshooting guides.</li>
-            <li>Designed MetalLB and Argo CD alerting delivered as per-cluster ACM policies, and validated Kafka/SIEM log forwarding across all clusters after a broker migration, tracing delivery gaps back to the exact Git commit and resolving recurring Argo CD OOM restarts fleet-wide.</li>
-            <li>Audited RBAC, GitOps drift and OADP backup coverage across the fleet, and built reusable read-only check scripts (log forwarding, operator coverage, MetalLB), turning one-off investigations into repeatable checks.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Mar 2024 — Jan 2026</div>
-        <div>
-          <h3>OpenShift Engineer</h3>
-          <div class="where">Gsoft Cloud · Kochi · Hybrid</div>
-          <ul>
-            <li>Built and operated bare-metal OpenShift clusters via Zero Touch Provisioning and GitOps, configuring NMState (VLANs, bonds, bridges), MetalLB with BGP and VRFs, EgressIP, enterprise storage (iSCSI/NFS) and OADP/etcd backups across production and DMZ networks.</li>
-            <li>Delivered HyperShift hosted clusters on OpenShift Virtualization from a reusable Helm chart, deployed through Argo CD and ACM PolicyGenerator, reducing each new cluster to a single values file.</li>
-            <li>Automated private AWS EKS and ROSA HCP cluster provisioning with Terraform and GitLab CI: self-service from one values file, auto-imported into RHACM, and fully private with no internet egress.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Jul 2023 — Dec 2023</div>
-        <div>
-          <h3>DevOps Engineer</h3>
-          <div class="where">IPSR Solutions · Kottayam · Remote</div>
-          <ul>
-            <li>Containerized applications with Docker and built GitHub Actions CI/CD pipelines to build, test, push images to Amazon ECR and deploy to ECS, replacing manual releases and cutting deployment time from 45 to 10 mins.</li>
-            <li>Audited Route 53 routing policies and TTL misconfigurations causing recurring DNS failures, eliminating 3–4 weekly escalations and reducing incident response time by 55%.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Nov 2021 — Feb 2023</div>
-        <div>
-          <h3>Systems Engineer</h3>
-          <div class="where">ABM Ventures · Kochi · On-site</div>
-          <ul>
-            <li>Administered 10+ Linux and Windows servers and 90+ user machines for a civil engineering firm, owning patching, backups, network, VPN and DNS across the head office and site offices.</li>
-            <li>Automated patching, user onboarding and server configuration via Ansible playbooks and Bash scripts, cutting routine admin effort from 6 to 2 hrs/week.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="head"><span class="num">03</span><h2>Skills</h2></div>
-      <div class="skills">
-        <div><h3>Platforms</h3><div class="chips"><span class="chip">Red Hat OpenShift</span><span class="chip">Kubernetes</span><span class="chip">HyperShift</span><span class="chip">OpenShift Virtualization / KubeVirt</span><span class="chip">AWS EKS</span><span class="chip">ROSA</span></div></div>
-        <div><h3>GitOps &amp; IaC</h3><div class="chips"><span class="chip">Argo CD</span><span class="chip">Red Hat ACM</span><span class="chip">Helm</span><span class="chip">Terraform</span><span class="chip">Ansible</span></div></div>
-        <div><h3>Networking</h3><div class="chips"><span class="chip">NMState</span><span class="chip">MetalLB (BGP, VRF)</span><span class="chip">EgressIP</span><span class="chip">OVN-Kubernetes</span><span class="chip">DNS</span></div></div>
-        <div><h3>Observability &amp; recovery</h3><div class="chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Alertmanager</span><span class="chip">OpenShift Logging</span><span class="chip">OADP</span><span class="chip">etcd backup</span></div></div>
-        <div><h3>Cloud</h3><div class="chips"><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Hybrid cloud</span></div></div>
-        <div><h3>CI/CD &amp; scripting</h3><div class="chips"><span class="chip">GitLab CI</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">Linux (RHEL)</span><span class="chip">Python</span><span class="chip">Bash</span></div></div>
-      </div>
-    </section>
-
-    <section id="certifications">
-      <div class="head"><span class="num">04</span><h2>Certifications</h2></div>
-      <ul class="certs">
-        <li><div><div class="cert-name">Red Hat Certified System Administrator in OpenShift</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/34ee7a75-1f8e-462b-881d-9386d0c24ebd" target="_blank" rel="noopener">verify ↗</a></li>
-        <li><div><div class="cert-name">CKA: Certified Kubernetes Administrator</div><div class="issuer">The Linux Foundation</div></div><a class="verify" href="https://www.credly.com/badges/5b46e92c-85e2-4128-bf23-ea875b66ca0d" target="_blank" rel="noopener">verify ↗</a></li>
-        <li><div><div class="cert-name">AWS Certified Solutions Architect – Associate</div><div class="issuer">Amazon Web Services</div></div><a class="verify" href="https://www.credly.com/badges/5add5238-6d8c-4280-9333-4765cf392bb3" target="_blank" rel="noopener">verify ↗</a></li>
-        <li><div><div class="cert-name">HashiCorp Certified: Terraform Associate (004)</div><div class="issuer">HashiCorp</div></div><a class="verify" href="https://www.credly.com/badges/6131055e-e85e-4c73-950b-a4de26249e1c" target="_blank" rel="noopener">verify ↗</a></li>
-        <li><div><div class="cert-name">Microsoft Certified: Azure Administrator Associate</div><div class="issuer">Microsoft</div></div><a class="verify" href="https://learn.microsoft.com/en-us/users/anandmathew-8197/credentials/e72d153a19b89792" target="_blank" rel="noopener">verify ↗</a></li>
-        <li><div><div class="cert-name">Red Hat Certified Engineer in Enterprise Linux</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/b647c914-dd1b-453b-99df-2c397498eb86" target="_blank" rel="noopener">verify ↗</a></li>
-        <li><div><div class="cert-name">Red Hat Certified System Administrator (RHCSA)</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/fa8fcd2f-a31c-4142-83be-55fd54891409" target="_blank" rel="noopener">verify ↗</a></li>
-        <li><div><div class="cert-name">Red Hat Certified Engineer in Ansible</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/7b07de73-92d6-427e-8d27-521db09867ee" target="_blank" rel="noopener">verify ↗</a></li>
-        <li><div><div class="cert-name">Red Hat Certified Advanced System Administrator in Ansible</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/a334aaea-68dc-4a29-b941-ae6c29d6ead0" target="_blank" rel="noopener">verify ↗</a></li>
-      </ul>
-    </section>
 
     <footer>
       <span>© 2026 Anand Mathew</span>
