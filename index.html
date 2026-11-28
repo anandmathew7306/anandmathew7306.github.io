@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anand Mathew · OpenShift & Kubernetes Platform Engineer</title>
+  <meta name="description" content="Anand Mathew — OpenShift & Kubernetes Platform Engineer. Bare-metal and hosted OpenShift, AWS EKS and ROSA, GitOps, platform networking and reliability." />
+  <meta property="og:title" content="Anand Mathew · OpenShift & Kubernetes Platform Engineer" />
+  <meta property="og:description" content="Building and running production OpenShift and Kubernetes platforms." />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/263556295?v=4" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c2410c'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif'>A</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ee; --surface: #fffdf9; --ink: #1d1b18; --muted: #6b655c; --line: #e4ddd2;
+      --accent: #c2410c; --accent-soft: #fbe6da;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #151412; --surface: #1d1b18; --ink: #ede8e0; --muted: #a39b8f; --line: #2e2b26;
+        --accent: #f08a4b; --accent-soft: #3a2418;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #151412; --surface: #1d1b18; --ink: #ede8e0; --muted: #a39b8f; --line: #2e2b26;
+      --accent: #f08a4b; --accent-soft: #3a2418;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 400 17px/1.65 Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    /* top bar */
+    header.bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+    .brand { font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--muted); text-decoration: none; }
+    .brand b { color: var(--accent); font-weight: 500; }
+    nav { display: flex; gap: 22px; align-items: center; font-size: 14px; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
+    .toggle { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px;
+      width: 34px; height: 34px; cursor: pointer; font-size: 15px; }
+
+    /* hero */
+    .hero { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; padding: 64px 0 72px; }
+    .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.05; letter-spacing: -.02em; margin: 0 0 22px; }
+    .lede { font-size: 19px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
+    .lede strong { color: var(--ink); font-weight: 500; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px;
+      font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
+    .btn:hover { border-color: var(--ink); }
+    .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+    .photo { width: 220px; height: 220px; border-radius: 28px; object-fit: cover; display: block;
+      box-shadow: 14px 14px 0 var(--accent-soft); }
+
+    /* sections */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 30px; }
+    .num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); }
+    h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 30px; margin: 0; letter-spacing: -.01em; }
+    p { margin: 0 0 16px; }
+
+    .focus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .card h3 { font-size: 16px; margin: 0 0 8px; font-weight: 600; }
+    .card p { font-size: 15px; color: var(--muted); margin: 0; }
+
+    .job { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px dashed var(--line); }
+    .job:last-child { border-bottom: 0; }
+    .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); padding-top: 3px; }
+    .job h3 { font-size: 18px; margin: 0 0 2px; font-weight: 600; }
+    .where { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+    .job ul { margin: 0; padding-left: 18px; }
+    .job li { margin-bottom: 8px; font-size: 15.5px; }
+    .job li::marker { color: var(--accent); }
+
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 36px; }
+    .skills h3 { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0 0 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: 14px; padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+
+    .certs { list-style: none; margin: 0; padding: 0; }
+    .certs li { display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .certs li:last-child { border-bottom: 0; }
+    .cert-name { font-weight: 500; }
+    .issuer { color: var(--muted); font-size: 14px; }
+    .verify { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); text-decoration: none; white-space: nowrap; }
+    .verify:hover { text-decoration: underline; }
+
+    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 760px) {
+      nav a { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 32px 0 48px; }
+      .photo { width: 150px; height: 150px; order: -1; }
+      .focus, .skills { grid-template-columns: 1fr; }
+      .job { grid-template-columns: 1fr; gap: 6px; }
+      .certs li { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <a class="brand" href="#">anand<b>.</b>mathew</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <button class="toggle" id="toggle" aria-label="Switch theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Platform engineering · Kochi, India</p>
+        <h1>OpenShift &amp; Kubernetes Platform Engineer</h1>
+        <p class="lede">I'm <strong>Anand Mathew</strong>. I build and run production OpenShift and Kubernetes platforms for a tier-1 telecom operator, with GitOps, automation and a focus on reliability.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/anandmathew98" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/anandmathew7306" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://www.credly.com/users/anand_mathew" target="_blank" rel="noopener">Credly ↗</a>
+          <a class="btn" href="mailto:anandmathew7306@gmail.com">Email</a>
+        </div>
+      </div>
+      <img class="photo" src="https://avatars.githubusercontent.com/u/263556295?v=4" alt="Anand Mathew" width="220" height="220" />
+    </div>
+
+    <section id="about">
+      <div class="head"><span class="num">01</span><h2>About</h2></div>
+      <p>I work across bare-metal and hosted (HyperShift) OpenShift clusters, AWS EKS and ROSA, and the GitOps tooling that keeps them consistent: Argo CD, Red Hat ACM policies, Helm and Terraform.</p>
+      <p>Day to day I focus on the parts that keep platforms reliable at scale: platform networking, observability and alerting, backup and recovery, and turning one-off investigations into repeatable automation. I came up through Linux systems administration and DevOps, so I care about simple, well-documented setups that the next engineer can run without me.</p>
+      <div class="focus" style="margin-top:28px">
+        <div class="card"><h3>Platforms</h3><p>Bare-metal OpenShift, HyperShift hosted clusters, OpenShift Virtualization, EKS and ROSA.</p></div>
+        <div class="card"><h3>Automation &amp; GitOps</h3><p>Argo CD, ACM policies, Helm and Terraform, so every cluster comes from Git.</p></div>
+        <div class="card"><h3>Reliability</h3><p>NMState, MetalLB/BGP and EgressIP networking, alerting, logging and OADP backups.</p></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="head"><span class="num">02</span><h2>Experience</h2></div>
+
+      <div class="job">
+        <div class="when">Apr 2026 — Present</div>
+        <div>
+          <h3>OpenShift &amp; Kubernetes Platform Engineer</h3>
+          <div class="where">Platform engineering consultancy · Remote</div>
+          <ul>
+            <li>Own network operations for a tier-1 telecom operator's production OpenShift platform (11 clusters, 2 sites), reconciling NMState VLAN/VRF config in Git against live clusters to clear ACM policy violations, and root-causing EgressIP, BGP and IPv6 incidents into team troubleshooting guides.</li>
+            <li>Designed MetalLB and Argo CD alerting delivered as per-cluster ACM policies, and validated Kafka/SIEM log forwarding across all clusters after a broker migration, tracing delivery gaps back to the exact Git commit and resolving recurring Argo CD OOM restarts fleet-wide.</li>
+            <li>Audited RBAC, GitOps drift and OADP backup coverage across the fleet, and built reusable read-only check scripts (log forwarding, operator coverage, MetalLB), turning one-off investigations into repeatable checks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Mar 2024 — Jan 2026</div>
+        <div>
+          <h3>OpenShift Engineer</h3>
+          <div class="where">Gsoft Cloud · Kochi · Hybrid</div>
+          <ul>
+            <li>Built and operated bare-metal OpenShift clusters via Zero Touch Provisioning and GitOps, configuring NMState (VLANs, bonds, bridges), MetalLB with BGP and VRFs, EgressIP, enterprise storage (iSCSI/NFS) and OADP/etcd backups across production and DMZ networks.</li>
+            <li>Delivered HyperShift hosted clusters on OpenShift Virtualization from a reusable Helm chart, deployed through Argo CD and ACM PolicyGenerator, reducing each new cluster to a single values file.</li>
+            <li>Automated private AWS EKS and ROSA HCP cluster provisioning with Terraform and GitLab CI: self-service from one values file, auto-imported into RHACM, and fully private with no internet egress.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Jul 2023 — Dec 2023</div>
+        <div>
+          <h3>DevOps Engineer</h3>
+          <div class="where">IPSR Solutions · Kottayam · Remote</div>
+          <ul>
+            <li>Containerized applications with Docker and built GitHub Actions CI/CD pipelines to build, test, push images to Amazon ECR and deploy to ECS, replacing manual releases and cutting deployment time from 45 to 10 mins.</li>
+            <li>Audited Route 53 routing policies and TTL misconfigurations causing recurring DNS failures, eliminating 3–4 weekly escalations and reducing incident response time by 55%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Nov 2021 — Feb 2023</div>
+        <div>
+          <h3>Systems Engineer</h3>
+          <div class="where">ABM Ventures · Kochi · On-site</div>
+          <ul>
+            <li>Administered 10+ Linux and Windows servers and 90+ user machines for a civil engineering firm, owning patching, backups, network, VPN and DNS across the head office and site offices.</li>
+            <li>Automated patching, user onboarding and server configuration via Ansible playbooks and Bash scripts, cutting routine admin effort from 6 to 2 hrs/week.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="head"><span class="num">03</span><h2>Skills</h2></div>
+      <div class="skills">
+        <div><h3>Platforms</h3><div class="chips"><span class="chip">Red Hat OpenShift</span><span class="chip">Kubernetes</span><span class="chip">HyperShift</span><span class="chip">OpenShift Virtualization / KubeVirt</span><span class="chip">AWS EKS</span><span class="chip">ROSA</span></div></div>
+        <div><h3>GitOps &amp; IaC</h3><div class="chips"><span class="chip">Argo CD</span><span class="chip">Red Hat ACM</span><span class="chip">Helm</span><span class="chip">Terraform</span><span class="chip">Ansible</span></div></div>
+        <div><h3>Networking</h3><div class="chips"><span class="chip">NMState</span><span class="chip">MetalLB (BGP, VRF)</span><span class="chip">EgressIP</span><span class="chip">OVN-Kubernetes</span><span class="chip">DNS</span></div></div>
+        <div><h3>Observability &amp; recovery</h3><div class="chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Alertmanager</span><span class="chip">OpenShift Logging</span><span class="chip">OADP</span><span class="chip">etcd backup</span></div></div>
+        <div><h3>Cloud</h3><div class="chips"><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Hybrid cloud</span></div></div>
+        <div><h3>CI/CD &amp; scripting</h3><div class="chips"><span class="chip">GitLab CI</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">Linux (RHEL)</span><span class="chip">Python</span><span class="chip">Bash</span></div></div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="head"><span class="num">04</span><h2>Certifications</h2></div>
+      <ul class="certs">
+        <li><div><div class="cert-name">Red Hat Certified System Administrator in OpenShift</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/34ee7a75-1f8e-462b-881d-9386d0c24ebd" target="_blank" rel="noopener">verify ↗</a></li>
+        <li><div><div class="cert-name">CKA: Certified Kubernetes Administrator</div><div class="issuer">The Linux Foundation</div></div><a class="verify" href="https://www.credly.com/badges/5b46e92c-85e2-4128-bf23-ea875b66ca0d" target="_blank" rel="noopener">verify ↗</a></li>
+        <li><div><div class="cert-name">AWS Certified Solutions Architect – Associate</div><div class="issuer">Amazon Web Services</div></div><a class="verify" href="https://www.credly.com/badges/5add5238-6d8c-4280-9333-4765cf392bb3" target="_blank" rel="noopener">verify ↗</a></li>
+        <li><div><div class="cert-name">HashiCorp Certified: Terraform Associate (004)</div><div class="issuer">HashiCorp</div></div><a class="verify" href="https://www.credly.com/badges/6131055e-e85e-4c73-950b-a4de26249e1c" target="_blank" rel="noopener">verify ↗</a></li>
+        <li><div><div class="cert-name">Microsoft Certified: Azure Administrator Associate</div><div class="issuer">Microsoft</div></div><a class="verify" href="https://learn.microsoft.com/en-us/users/anandmathew-8197/credentials/e72d153a19b89792" target="_blank" rel="noopener">verify ↗</a></li>
+        <li><div><div class="cert-name">Red Hat Certified Engineer in Enterprise Linux</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/b647c914-dd1b-453b-99df-2c397498eb86" target="_blank" rel="noopener">verify ↗</a></li>
+        <li><div><div class="cert-name">Red Hat Certified System Administrator (RHCSA)</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/fa8fcd2f-a31c-4142-83be-55fd54891409" target="_blank" rel="noopener">verify ↗</a></li>
+        <li><div><div class="cert-name">Red Hat Certified Engineer in Ansible</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/7b07de73-92d6-427e-8d27-521db09867ee" target="_blank" rel="noopener">verify ↗</a></li>
+        <li><div><div class="cert-name">Red Hat Certified Advanced System Administrator in Ansible</div><div class="issuer">Red Hat</div></div><a class="verify" href="https://www.credly.com/badges/a334aaea-68dc-4a29-b941-ae6c29d6ead0" target="_blank" rel="noopener">verify ↗</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© 2026 Anand Mathew</span>
+      <span><a href="mailto:anandmathew7306@gmail.com">anandmathew7306@gmail.com</a> · <a href="https://www.linkedin.com/in/anandmathew98" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/anandmathew7306" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement, key = "theme";
+      try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+      document.getElementById("toggle").addEventListener("click", function () {
+        var dark = root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var next = dark ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
